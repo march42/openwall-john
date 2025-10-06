@@ -12,7 +12,7 @@ LABEL org.opencontainers.image.licenses="GNU General Public License version 2"
 
 # git repository setting
 ARG GIT_REPOSITORY="https://github.com/openwall/john"
-ARG GIT_BRANCH=""
+ARG GIT_BRANCH="bleeding-jumbo"
 LABEL org.opencontainers.image.source="${GIT_REPOSITORY}"
 
 # LOGIN user name
@@ -43,7 +43,8 @@ RUN apt-get update --yes \
 # prepare timezone, and it's better to link via volumes
 RUN test -n ${TZ} \
   && ln -sf /usr/share/zoneinfo/${TZ} /etc/localtime \
-  && echo ${TZ} > /etc/timezone
+  && echo ${TZ} > /etc/timezone \
+  || /bin/true
 # build JohnTheRipper
 RUN git clone ${GIT_BRANCH:+--branch} ${GIT_BRANCH} ${GIT_REPOSITORY} /johntheripper \
   && cd /johntheripper/src \
